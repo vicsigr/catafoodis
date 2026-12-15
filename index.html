@@ -340,6 +340,10 @@ nav button.add span{background:var(--br);color:var(--brt);width:44px;height:30px
   .cr{gap:6px;font-size:13px}
   .sheet>div{padding:18px 14px calc(22px + env(safe-area-inset-bottom,0px))}
 }
+.logo-splash{display:block;width:112px;height:112px;margin:0 auto 16px;border-radius:26px}
+#splash:not(.ld) .ring{display:none}
+#splash.ld .logo-splash{display:none}
+.logo-hdr{width:36px;height:36px;border-radius:9px;vertical-align:middle;margin-right:8px}
 </style>
 <meta name="theme-color" content="#434E24">
 <meta name="description" content="CataFoodis: califica comidas, lugares y platillos en grupo.">
@@ -348,8 +352,7 @@ nav button.add span{background:var(--br);color:var(--brt);width:44px;height:30px
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="CataFoodis">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="manifest" href="/manifest.json">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; viewBox=&#39;0 0 100 100&#39;%3E%3Ctext y=&#39;.9em&#39; font-size=&#39;90&#39;%3E🍽️%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="/logo-192.png">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.9"></script>
 </head>
 <body>
@@ -373,6 +376,7 @@ nav button.add span{background:var(--br);color:var(--brt);width:44px;height:30px
   <span class="fl" style="--x:66%;--y:83%;--s:36px;--d:8.6s;--w:-4.5s;--dx:18px;--dy:-14px">🥐</span>
   <span class="fl" style="--x:86%;--y:76%;--s:40px;--d:7.4s;--w:-3.5s;--dx:-16px;--dy:-18px">🍩</span>
   <div class="box">
+    <img class="logo-splash" src="/logo.png" alt="CataFoodis" width="112" height="112">
     <div class="ring">
       <svg viewBox="0 0 120 120"><circle class="rb" cx="60" cy="60" r="52"></circle><circle class="rf" id="rf" cx="60" cy="60" r="52"></circle></svg>
       <span id="rc"><i class="material-symbols-outlined" style="font-style:normal">restaurant</i></span>
@@ -479,6 +483,7 @@ nav button.add span{background:var(--br);color:var(--brt);width:44px;height:30px
 
 <div id="lg" hidden>
   <div class="lgc">
+    <img src="/logo-192.png" alt="" width="56" height="56" style="border-radius:14px;margin-bottom:10px">
     <h1>¿Cómo quieres entrar?</h1>
     <p class="mu" style="margin:0 0 18px">Usa tu cuenta del grupo para registrar y editar catadas.</p>
     <label class="f" style="margin-top:0">Usuario</label>
@@ -507,7 +512,7 @@ nav button.add span{background:var(--br);color:var(--brt);width:44px;height:30px
 <div id="app">
   <header>
     <div class="hrow">
-      <h1>CataFoodis</h1>
+      <h1><img class="logo-hdr" src="/logo-192.png" alt="">CataFoodis</h1>
       <div class="hacts">
         <button id="themeBtnApp" type="button" class="tbtn" aria-label="Cambiar modo claro u oscuro">
           <span class="themeIco material-symbols-outlined" style="font-size:16px">dark_mode</span>
@@ -831,5 +836,8 @@ if ('serviceWorker' in navigator) {
   });
 }
 </script>
+
+</body></html>
+
 
 </body></html>
