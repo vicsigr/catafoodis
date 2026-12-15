@@ -704,7 +704,7 @@ function meDlg(){if(!ME)return;const d=$('#dlg');d.innerHTML=`<div class="sheet"
  if(!ME.es_invitado)$('#npb').onclick=async()=>{const v=$('#np').value;if(v.length<8)return toast('La contraseña debe tener al menos 8 caracteres');const r=await AUTH.setPassword(v);toast(r.error?'No se pudo cambiar: '+r.error:'Contraseña actualizada');if(!r.error)d.innerHTML=''}}
 async function loadUsers(){if(ROL!=='admin')return;try{USERS=await AUTH.users();LOGS=await AUTH.logs()}catch(e){toast('No se pudieron cargar los usuarios')}render()}
 async function delUser(id){if(ROL!=='admin')return;const u=USERS.find(x=>x.id===id);if(!u||(ME&&u.id===ME.id))return;const n=u.es_invitado?'Invitado'+(u.nombre?': '+u.nombre:''):(u.usuario||'—')+(u.nombre?' · '+u.nombre:'');
- if(!(await ask('¿Eliminar a "'+n+'"? Se borrará su cuenta y perderá el acceso. No se puede deshacer.')))return;
+ if(!(await ask('¿Eliminar a "'+n+'"? Se borrará el usuario. No se puede deshacer.')))return;
  const ok=await AUTH.delUsuario(id);toast(ok?'Usuario eliminado':'No se pudo eliminar. Revisa que la función eliminar_usuario exista en Supabase.');await loadUsers()}
 async function setPerfil(t){const f=t.dataset.a==='setrol'?{rol:t.value}:{rater_id:t.value||null};const ok=await AUTH.setPerfil(t.dataset.u,f);toast(ok?'Guardado':'No se pudo cambiar');await loadUsers()}
 function genpw(){const A='abcdefghjkmnpqrstuvwxyz23456789';let s='';crypto.getRandomValues(new Uint8Array(10)).forEach(b=>s+=A[b%A.length]);$('#npw').value=s}
